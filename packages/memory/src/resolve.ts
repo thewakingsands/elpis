@@ -2,6 +2,7 @@ import {
   type MemoryAddresses,
   type MemorySignatureName,
   memoryDisplacementOffset,
+  memoryScanProtection,
   memorySignatures,
   optionalMemorySignatures,
 } from './signatures'
@@ -29,7 +30,9 @@ export async function resolveSignature(
 ): Promise<number> {
   const pattern = memorySignatures[name]
   const operand = memoryDisplacementOffset(name)
-  const matches = await source.scan(pattern, { protection: 'executable' })
+  const matches = await source.scan(pattern, {
+    protection: memoryScanProtection,
+  })
 
   const targets = new Set(
     matches.map((match) => {

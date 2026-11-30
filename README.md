@@ -81,6 +81,10 @@ node packages/memory/scripts/verify-signatures.mjs --addon <addon package direct
 
 `--addon` is the directory of a Node addon package that exports `ProcessMemory` and `findGameProcesses`.
 
+### Signatures as JSON
+
+The `@ffcafe/elpis-memory` package also contains `dist/signatures.json`, written by its build: every signature with its pattern, `protection` and `displacementOffset`, in the format of a Mojo parsing profile's memory configuration. Programs that cannot run JavaScript read it from the package.
+
 ## Publishing to npm
 
 All packages use the same version. Update their `version` fields together,

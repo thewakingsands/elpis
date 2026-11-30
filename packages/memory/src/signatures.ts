@@ -31,6 +31,9 @@ export const memorySignatures = {
 
 export type MemorySignatureName = keyof typeof memorySignatures
 
+/** Signatures match the code of the game executable. */
+export const memoryScanProtection = 'executable' as const
+
 export function memoryDisplacementOffset(name: MemorySignatureName): number {
   return name === 'uiState' ? 3 : memorySignatures[name].split(' ').length
 }
